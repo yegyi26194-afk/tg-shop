@@ -16,11 +16,11 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg-color); color: var(--text-color); padding: 12px 12px 95px; }
-    
+
     header { text-align: center; margin-bottom: 16px; padding-top: 6px; }
     h1 { font-size: 18px; font-weight: 700; color: #ffffff; }
     .store-sub { font-size: 13px; color: var(--subtext-color); margin-top: 4px; }
-    
+
     .admin-bar { margin-top: 10px; display: inline-block; }
     .admin-link-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(46, 166, 255, 0.15); color: #2ea6ff; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid rgba(46, 166, 255, 0.3); cursor: pointer; }
 
@@ -31,9 +31,9 @@
     .card-content { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; }
     .title { font-size: 13px; font-weight: 600; line-height: 1.35; min-height: 35px; margin-bottom: 6px; color: #ffffff; }
     .price { font-size: 14px; font-weight: 700; color: #2ea6ff; margin-bottom: 8px; }
-    
+
     .color-select { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #3c4b5d; font-size: 12px; margin-bottom: 8px; outline: none; background: #1c2733; color: #ffffff; }
-    
+
     .qty-controls { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
     .qty-btn { width: 32px; height: 32px; border: none; border-radius: 8px; background: #314152; font-size: 16px; font-weight: bold; cursor: pointer; color: #ffffff; }
     .qty-count { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; color: #ffffff; }
@@ -48,11 +48,11 @@
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: flex-end; z-index: 1000; }
     .modal-content { background: #17212b !important; color: #ffffff !important; width: 100%; height: 92vh; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; animation: slideUp 0.25s ease-out; }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    
+
     .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #ffffff !important; }
     .modal-title { font-size: 16px; font-weight: 700; color: #ffffff !important; }
     .close-btn { background: none; border: none; font-size: 22px; color: #9ab0c6; cursor: pointer; padding: 0 4px; }
-    
+
     .modal-body { overflow-y: auto; flex: 1; padding: 14px 16px 20px; -webkit-overflow-scrolling: touch; }
     .section-title { font-size: 13px; font-weight: 600; color: #2ea6ff !important; margin-bottom: 10px; }
 
@@ -219,7 +219,7 @@
         <button type="button" class="contact-btn tg-contact-btn" onclick="openAdminLink('https://t.me/Ynh_everydaystore_admin')">
           ✈️ Telegram ဖြင့် ဆက်သွယ်ရန်
         </button>
-        <button type="button" class="contact-btn vb-contact-btn" onclick="openAdminLink('viber://chat?number=%2B959789494569')">
+        <button type="button" class="contact-btn vb-contact-btn" onclick="openAdminLink('viber://chat?number=959789494569')">
           💜 Viber ဖြင့် ဆက်သွယ်ရန်
         </button>
       </div>
@@ -264,9 +264,34 @@
     }
 
     function openAdminLink(url) {
-      if (tg && tg.openTelegramLink && url.includes('t.me')) {
-        tg.openTelegramLink(url);
-      } else if (tg && tg.openLink && url.startsWith('http')) {
+      if (url.includes('t.me')) {
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(url);
+        } else {
+          window.open(url, '_blank');
+        }
+        hideContactModal();
+        return;
+      }
+
+      if (url.startsWith('viber://')) {
+        const cleanUrl = url.replace('%2B', '');
+        try {
+          window.location.href = cleanUrl;
+        } catch (e) {}
+
+        setTimeout(() => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText('09789494569').catch(() => {});
+          }
+          alert('Viber အလိုအလျောက် မပွင့်ပါက Viber ဖုန်းနံပါတ် 09789494569 ကို Copy ယူပြီး ရှာဖွေဆက်သွယ်နိုင်ပါသည်။');
+        }, 1200);
+
+        hideContactModal();
+        return;
+      }
+
+      if (tg && tg.openLink) {
         tg.openLink(url);
       } else {
         window.location.href = url;
@@ -299,8 +324,8 @@
         const card = document.createElement('div');
         card.className = "card";
 
-        let colorOptions = (p.colors && p.colors.length > 0) 
-          ? p.colors.map(c => `<option value="${c}">${c}</option>`).join('') 
+        let colorOptions = (p.colors && p.colors.length > 0)
+          ? p.colors.map(c => `<option value="${c}">${c}</option>`).join('')
           : `<option value="Standard">Standard</option>`;
 
         card.innerHTML = `
